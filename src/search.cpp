@@ -68,7 +68,7 @@ TUNE_INT(iirLowTtDepthOffset, 467, 0, 850);
 TUNE_INT(iirReduction, 88, 0, 200);
 
 TUNE_INT(staticHistoryFactor, -242, -500, -1);
-TUNE_INT(staticHistoryMin, -428, -860, -1);
+TUNE_INT(staticHistoryMin, -428 * 2, -860, -1);
 TUNE_INT(staticHistoryMax, 6393, 1, 1400);
 TUNE_INT(staticHistoryTempo, 163, 1, 350);
 
