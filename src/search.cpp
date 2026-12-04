@@ -108,7 +108,7 @@ TUNE_INT(earlyLmrHistoryFactorCapture, 14179, 10000, 20000);
 
 TUNE_INT(fpDepth, 1222, 100, 2000);
 TUNE_INT(fpBase, 278, 1, 600);
-TUNE_INT(fpFactor, 74, 1, 150);
+TUNE_INT(fpFactor, 64, 1, 150);
 TUNE_INT(fpPvNode, 34, 1, 80);
 TUNE_INT(fpNoBestMove, 113, 1, 250);
 TUNE_INT(fpConthistDivisor, 488, 1, 1000);
