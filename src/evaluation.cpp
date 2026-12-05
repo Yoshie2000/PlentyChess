@@ -15,7 +15,7 @@ TUNE_INT(materialScaleRookValue, 477, 1, 1000);
 TUNE_INT(materialScaleQueenValue, 1074, 1, 2000);
 
 TUNE_INT(optimismBase, 2068, 1, 4000);
-TUNE_INT(materialScaleBase, 32318, 1, 60000);
+TUNE_INT(materialScaleBase, 24833, 1, 60000);
 TUNE_INT(evalScaleDivisor, 42116, 1, 80000);
 
 int PIECE_VALUES[Piece::TOTAL + 1] = {
