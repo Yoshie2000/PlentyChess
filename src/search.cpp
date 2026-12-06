@@ -760,6 +760,10 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
         ttEntry->update(fmrHash, Move::none(), 0, unadjustedEval, EVAL_NONE, board->rule50_ply, stack->ttPv, TT_NOBOUND);
     }
 
+    // Stop NMP early if static eval improved
+    if (stack->ply > 1 && !(stack - 1)->move && searchData.nmpPlies == 0 && ((stack - 1)->staticEval + stack->staticEval) < -16)
+        return beta;
+
     // Improving
     if (!board->checkers) {
         if ((stack - 2)->staticEval != EVAL_NONE) {
