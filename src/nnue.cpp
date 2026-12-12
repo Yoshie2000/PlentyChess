@@ -630,5 +630,5 @@ Eval NNUE::evaluate(Board* board) {
     float result = networkData->l3Biases[bucket] + reduceAddPsR(resultSums, chunks);
 #endif
 
-    return result * NETWORK_SCALE;
+    return result * EVAL_SCALE[pieceCount];
 }

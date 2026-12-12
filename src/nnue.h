@@ -26,7 +26,9 @@ constexpr int L3_SIZE = 32;
 
 constexpr int OUTPUT_BUCKETS = 8;
 
-constexpr int NETWORK_SCALE = 287;
+constexpr int EVAL_SCALE[33] = {
+    333, 333, 333, 333, 156, 215, 341, 390, 452, 457, 553, 578, 593, 603, 598, 628, 623, 635, 585, 603, 594, 606, 504, 526, 500, 534, 465, 512, 453, 508, 447, 498, 420
+};
 constexpr int INPUT_QUANT = 255;
 constexpr int L1_QUANT = 64;
 constexpr int INPUT_SHIFT = 9;
