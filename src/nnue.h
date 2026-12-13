@@ -26,7 +26,13 @@ constexpr int L3_SIZE = 32;
 
 constexpr int OUTPUT_BUCKETS = 8;
 
-constexpr int NETWORK_SCALE = 287;
+constexpr int NETWORK_SCALE = 333;
+constexpr int PIECECOUNT_SLOPE[33] = {
+    1024, 1024, 1024, 1024, 441, 612, 1079, 1239, 1442, 1470, 1801, 1881, 1919, 1938, 1975, 2039, 2014, 2041, 1905, 1953, 1941, 1965, 1635, 1678, 1595, 1712, 1488, 1641, 1439, 1660, 1403, 1655, 1308
+};
+constexpr int PIECECOUNT_CUT = 180;
+constexpr int COMMON_SLOPE = 883;
+
 constexpr int INPUT_QUANT = 255;
 constexpr int L1_QUANT = 64;
 constexpr int INPUT_SHIFT = 9;
