@@ -630,5 +630,13 @@ Eval NNUE::evaluate(Board* board) {
     float result = networkData->l3Biases[bucket] + reduceAddPsR(resultSums, chunks);
 #endif
 
-    return result * NETWORK_SCALE;
+    int eval = result * NETWORK_SCALE;
+    int slope = PIECECOUNT_SLOPE[pieceCount];
+
+    if (std::abs(eval) <= PIECECOUNT_CUT)
+        return eval * slope / 1024;
+    else {
+        int kink = eval > 0 ? PIECECOUNT_CUT : -PIECECOUNT_CUT;
+        return (kink * slope + (eval - kink) * COMMON_SLOPE) / 1024;
+    }
 }
