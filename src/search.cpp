@@ -855,6 +855,8 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
             if (verificationValue >= beta)
                 return nullValue;
         }
+        else if (nullValue >= beta - 60 && depth >= 200)
+            depth -= 100;
     }
 
     // ProbCut
