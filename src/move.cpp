@@ -439,6 +439,9 @@ void MoveGen::scoreQuiets() {
                 threatScore -= mpThreatKnightValue;
         }
 
+        if (board->givesCheck(move) && SEE(board, move, -25))
+            threatScore += 20000;
+
         moveListScores.add(history->getHistory(board, searchStack, move, false) + threatScore);
     }
 }
