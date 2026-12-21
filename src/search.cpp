@@ -127,7 +127,7 @@ TUNE_INT(historyPruningDepth, 468, 100, 1000);
 TUNE_INT(historyPruningFactorCapture, -2074, -4000, -1);
 TUNE_INT(historyPruningFactorQuiet, -6796, -12000, -1);
 
-TUNE_INT(seeMarginCapture, -36, -72, -1);
+TUNE_INT(seeMarginCapture, -42, -84, -1);
 TUNE_INT(seeMarginQuiet, -74, -146, -1);
 
 TUNE_INT(extensionMinDepth, 624, 0, 1200);
