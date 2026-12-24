@@ -38,7 +38,7 @@ bool playRandomMoves(Board& board, Worker* thread, int remainingMoves) {
 
         Eval verificationScore = thread->rootMoves[0].value;
 
-        if (std::abs(verificationScore) >= 1000)
+        if (std::abs(verificationScore) >= 600)
             return false;
         
         std::cout << "info string genfens " << board.fen() << std::endl;
