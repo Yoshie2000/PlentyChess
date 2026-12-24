@@ -4,7 +4,7 @@
 
 #include "nnue.h"
 
-constexpr auto VERSION = "8.0.19";
+constexpr auto VERSION = "8.0.20";
 
 template<int... Is>
 struct seq { };
