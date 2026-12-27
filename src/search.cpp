@@ -127,7 +127,7 @@ TUNE_INT(historyPruningDepth, 468, 100, 1000);
 TUNE_INT(historyPruningFactorCapture, -2074, -4000, -1);
 TUNE_INT(historyPruningFactorQuiet, -6796, -12000, -1);
 
-TUNE_INT(seeMarginCapture, -22, -44, -1);
+TUNE_INT(seeMarginCapture, -36, -72, -1);
 TUNE_INT(seeMarginQuiet, -74, -146, -1);
 
 TUNE_INT(extensionMinDepth, 624, 0, 1200);
@@ -1007,7 +1007,7 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
                 continue;
 
             // SEE Pruning
-            int seeMargin = capture ? int64_t(seeMarginCapture) * depth * depth / 10000 : seeMarginQuiet * lmrDepth / 100;
+            int seeMargin = capture ? int64_t(seeMarginCapture) * lmrDepth * lmrDepth / 10000 : seeMarginQuiet * lmrDepth / 100;
             if (!SEE(board, move, (2 + pvNode) * seeMargin / 2))
                 continue;
 
