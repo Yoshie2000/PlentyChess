@@ -1007,7 +1007,7 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
                 continue;
 
             // SEE Pruning
-            lmrDepth -= 100 * stack->ttPv;
+            lmrDepth -= 100 * (capture && stack->ttPv);
             int seeMargin = capture ? int64_t(seeMarginCapture) * lmrDepth * lmrDepth / 10000 : seeMarginQuiet * lmrDepth / 100;
             if (!SEE(board, move, (2 + pvNode) * seeMargin / 2))
                 continue;
