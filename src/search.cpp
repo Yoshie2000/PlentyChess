@@ -970,6 +970,7 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
 
             // Futility pruning for quiets
             if (!capture) {
+                lmrDepth -= 100 * stack->ttPv;
                 int fpValue = eval + fpBase + fpFactor * lmrDepth / 100 + pvNode * (fpPvNode + fpNoBestMove * !bestMove);
 
                 if ((stack - 1)->movedPiece != Piece::NONE)
@@ -979,6 +980,7 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
                     movegen.skipQuietMoves();
                     continue;
                 }
+                lmrDepth += 100 * stack->ttPv;
             }
             // Futility pruning for bad noisies
             else if (!move.isPromotion() && movegen.stage >= MoveGenStage::STAGE_PLAY_BAD_CAPTURES) {
