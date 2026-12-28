@@ -982,12 +982,14 @@ Eval Worker::search(Board* board, SearchStack* stack, Depth depth, Eval alpha, E
             }
             // Futility pruning for bad noisies
             else if (!move.isPromotion() && movegen.stage >= MoveGenStage::STAGE_PLAY_BAD_CAPTURES) {
+                lmrDepth -= 100 * stack->ttPv;
                 Piece capturedPiece = move.isEnpassant() ? Piece::PAWN : board->pieces[move.target()];
                 int fpValue = eval + bnfpBase + PIECE_VALUES[capturedPiece] + bnfpFactor * lmrDepth / 100 + pvNode * (bnfpPvNode + bnfpNoBestMove * !bestMove);
 
                 if (lmrDepth < bnfpDepth && fpValue <= alpha) {
                     break;
                 }
+                lmrDepth += 100 * stack->ttPv;
             }
 
             lmrDepth = std::max<Depth>(0, lmrDepth);
