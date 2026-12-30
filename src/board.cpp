@@ -24,8 +24,23 @@ void Board::parseFen(std::istringstream& iss, bool isChess960) {
     iss >> boardPart >> stmPart >> castlingPart >> epPart;
 
     int rule50_int, ply_int;
-    rule50_ply = (iss >> rule50_int) ? rule50_int : 0;
-    ply = (iss >> ply_int) ? ply_int : 1;
+    std::streampos counterPos = iss.tellg();
+    if (iss >> rule50_int) {
+        rule50_ply = rule50_int;
+        counterPos = iss.tellg();
+        if (iss >> ply_int) {
+            ply = ply_int;
+        } else {
+            ply = 1;
+            iss.clear();
+            iss.seekg(counterPos);
+        }
+    } else {
+        rule50_ply = 0;
+        ply = 1;
+        iss.clear();
+        iss.seekg(counterPos);
+    }
 
     // Clear everything
     for (Square s = 0; s < 64; s++) {
